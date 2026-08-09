@@ -50,6 +50,13 @@ namespace MiniWallet.Data
                 entity.HasIndex(x => x.ReferenceId)
                     .IsUnique();
 
+                entity.HasIndex(x => new
+                {
+                    x.WalletId,
+                    x.CreatedAt,
+                    x.Id
+                });
+
                 entity.HasOne(x => x.Wallet)
                     .WithMany(x => x.Transactions)
                     .HasForeignKey(x => x.WalletId)

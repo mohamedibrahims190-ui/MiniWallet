@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="MiniWallet.Tests/MiniWallet.Tests.csproj" Id="0352d810-efaa-4e45-9861-52cc40067583" />
   <Project Path="MiniWallet/MiniWallet.csproj" />
 </Solution>

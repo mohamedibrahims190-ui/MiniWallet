@@ -110,7 +110,7 @@ namespace MiniWallet.Migrations
                     b.HasIndex("ReferenceId")
                         .IsUnique();
 
-                    b.HasIndex("WalletId");
+                    b.HasIndex("WalletId", "CreatedAt", "Id");
 
                     b.ToTable("WalletTransactions");
                 });
