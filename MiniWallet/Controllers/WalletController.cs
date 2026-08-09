@@ -31,9 +31,15 @@ public class WalletController : ControllerBase
     }
 
     [HttpGet("{id}/balance")]
-    public IActionResult GetBalance(int id)
+    public async Task<ActionResult<WalletBalanceResponseDto>> GetBalance(
+        int id,
+        CancellationToken cancellationToken)
     {
-        return Ok();
+        var result = await _walletService.GetBalanceAsync(
+            id,
+            cancellationToken);
+
+        return Ok(result);
     }
 
     [HttpPost("{id}/credit")]
