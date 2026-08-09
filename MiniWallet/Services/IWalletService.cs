@@ -8,6 +8,10 @@ public interface IWalletService
         CreateWalletRequest request,
         CancellationToken cancellationToken = default);
 
+    Task<WalletBalanceResponseDto> GetBalanceAsync(
+    int walletId,
+    CancellationToken cancellationToken = default);
+
     Task<TransactionResponseDto> CreditWalletAsync(
        int walletId,
        CreditWalletRequest request,

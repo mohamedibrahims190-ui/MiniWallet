@@ -228,6 +228,29 @@ public class WalletService : IWalletService
         }
     }
 
+    public async Task<WalletBalanceResponseDto> GetBalanceAsync(
+    int walletId,
+    CancellationToken cancellationToken = default)
+    {
+        var wallet = await _dbContext.Wallets
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                x => x.Id == walletId,
+                cancellationToken);
+
+        if (wallet is null)
+        {
+            throw new WalletNotFoundException(
+                $"Wallet with ID {walletId} was not found.");
+        }
+
+        return new WalletBalanceResponseDto
+        {
+            WalletId = wallet.Id,
+            Balance = wallet.Balance
+        };
+    }
+
     public async Task<TransactionResponseDto> DebitWalletAsync(
     int walletId,
     DebitWalletRequest request,
